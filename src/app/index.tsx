@@ -1,98 +1,107 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import cachorro from '@/assets/cachorro.jpg';
+import { Link } from 'expo-router';
+import { useState } from "react";
+import { Image, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+  
+
+export default function Index() {
+  const [nome, setNome] = useState<string>('');
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <View style={styles.container}>
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+      <Link href="/aluno" asChild>
+        <Pressable style={{
+          width: "80%",
+          borderColor: "#000",
+          borderWidth: 2,
+          borderRadius: 8,
+          backgroundColor: "#14b15a",
+          alignContent: "center",
+          justifyContent: "center"
+        }}>
+          <Text style={{ color: "#ffffff", textAlign: "center" }}>Clique aqui para ir até Alunos</Text>
+        </Pressable>
+      </Link>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+      <Link href="/professor" asChild>
+        <Pressable style={{
+          width: "80%",
+          borderColor: "#000",
+          borderWidth: 2,
+          borderRadius: 8,
+          backgroundColor: "#14b15a",
+          alignContent: "center",
+          justifyContent: "center"
+        }}>
+          <Text style={{ color: "#fff", textAlign: "center" }}>Clique aqui para ir até Professores</Text>
+        </Pressable>
+      </Link>
+      
+      <TextInput
+        style={{
+          width: "80%",
+          borderColor: "#000",
+          borderWidth: 2,
+          borderRadius: 8
+          
+        }}
+        onChangeText={setNome} // o que acontece quando o valor é atualizado
+        value={nome} // valor associado ao TextInput
+      />
+      
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+      <Pressable
+        onPress={() => { alert(nome) }}
+        onLongPress={() => { alert('Segurou o botão!') }}
+        delayLongPress={5500}
+        style={{
+          backgroundColor: "#001fe8",
+          width: "40%",
+          paddingTop: 10,
+          paddingBottom: 10,
+          paddingLeft: 10,
+          paddingRight: 10,
+          borderRadius: 8
+        }}
+        >
+          <Text style={{
+            color: "#fff", alignContent: "center",
+            textAlign: "center"
+          }}
+          >Clique aqui</Text>
+      </Pressable>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+
+      <Text>Edit src/app/index.tsx to edit this screen.</Text>
+      <Text> Esse é um exemplo de texto </Text>
+
+      <Image
+      style={{
+        width:300,
+        height:300,
+      }}
+        source={{  uri: 'https://t3.ftcdn.net/jpg/00/94/43/10/240_F_94431079_cK635teKjSmXFXVxtSQ59C3LxKCrkEcC.jpg'
+        }} 
+
+      />
+
+      <Image
+      style={{
+        width:300,
+        height:300,
+      }}
+        source={cachorro}
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
